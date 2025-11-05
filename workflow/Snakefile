@@ -35,6 +35,8 @@ rule download_files:
 		variants_filt =  temp(os.path.join(config["results"], f"credible_sets_filtered_PIP{config['thresholdPIP']}", "{dataset_id}.tsv.gz"))
 	resources:
 		mem_mb = 16*1000
+	conda:
+		os.path.join(config['baseDir'], 'workflow', 'envs', 'pipeline.yml')
 	shell:
 		"""
 		set +o pipefail;
@@ -56,6 +58,8 @@ rule process_files:
 		variants_processed =  temp(os.path.join(config["results"],  f"credible_sets_processed_PIP{config['thresholdPIP']}", "{dataset_id}.tsv.gz"))
 	resources:
 		mem_mb = 32*1000
+	conda:
+		os.path.join(config['baseDir'], 'workflow', 'envs', 'pipeline.yml')
 	script:
 		os.path.join(config["codeDir"], "process_filtered_variants.R")
 
@@ -67,6 +71,8 @@ rule aggregate_files:
 		variants = os.path.join(config["results"], f"eQTL_catalogue_v7.processed.PIP{config['thresholdPIP']}.tsv.gz")
 	resources:
 		mem_mb = 128*1000
+	conda:
+		os.path.join(config['baseDir'], 'workflow', 'envs', 'pipeline.yml')
 	script:
 		os.path.join(config["codeDir"], "aggregate_variants.R")
 
@@ -80,6 +86,8 @@ rule get_stats:
 		plot =  os.path.join(config["results"], f"dataset_statistics.PIP{config['thresholdPIP']}.pdf"),
 	resources:
 		mem_mb = 32*1000
+	conda:
+		os.path.join(config['baseDir'], 'workflow', 'envs', 'pipeline.yml')
 	script:
 		os.path.join(config["codeDir"], "get_stats.R")
 

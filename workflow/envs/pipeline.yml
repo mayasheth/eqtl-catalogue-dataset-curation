@@ -1,0 +1,16 @@
+name: pipeline
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+  - r
+dependencies:
+  - wget
+  - csvtk
+  - python>=3.6
+  - pandas
+  - r-base
+  - r-stringr
+  - r-dplyr
+  - r-tidyr 
+  - r-data.table

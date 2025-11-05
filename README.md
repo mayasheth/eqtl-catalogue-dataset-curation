@@ -12,8 +12,12 @@ The main output file is compatible with our [eQTL benchmarking pipeline](https:/
 ```
 git@github.com:mayasheth/eqtl-catalogue-dataset-curation.git
 ```
-
 2. Edit configuration files (see below)
+3. Activate an environment with snakemake=7 and mamba installed ([example](https://github.com/EngreitzLab/scE2G/blob/main/workflow/envs/run_snakemake.yml)) 
+4. Run the pipeline
+```
+snakemake --configfile --use-conda config/config.yml -j1
+```
 
 ---
 
@@ -28,10 +32,9 @@ This file is a TSV derived from derived from the eQTL Catalogue's [metadata file
 
 2. **Update main configuration file**
 Update the following parameters of `config/config.yml`:
-  - `results` - output results directory
+  - `results` - output results directory, relative to `baseDir`
   - `sample_config` - described above
   - `thresholdPIP`- minimum fine-mapping posterior inclusion threshold of variants to include in final output
   - `category_column` - name of column to aggregate datasets into
   - `baseDir` - absolute file path to local repository
   - `genes` - hg38 gene reference formatted like [this](https://github.com/EngreitzLab/eQTLEnrichment/blob/integrated/resources/genome_annotation/CollapsedGeneBounds.hg38.tsv); used to map Ensembl IDs from the input variants to gene symbols in the final output
-
