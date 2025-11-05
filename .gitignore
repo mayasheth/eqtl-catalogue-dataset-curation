@@ -1,0 +1,5 @@
+results/
+
+config/
+!config/config.yml
+!config/config_metadata_subset.tsv
